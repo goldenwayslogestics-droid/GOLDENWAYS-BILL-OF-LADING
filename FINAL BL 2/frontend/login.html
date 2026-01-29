@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Login - FINAL BL</title>
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/form.css">
+  <link rel="stylesheet" href="css/states.css">
+  <style>
+    .login-wrap { max-width: 520px; margin: 60px auto; padding: 24px; background: #fff; border-radius: 14px; box-shadow: 0 10px 30px rgba(0,0,0,0.08); }
+    .login-title { font-size: 20px; font-weight: 700; margin-bottom: 14px; }
+    .login-row { margin-bottom: 12px; }
+    .login-row label { display:block; font-size: 13px; margin-bottom: 6px; }
+    .login-row input { width: 100%; padding: 10px 12px; border: 1px solid #ddd; border-radius: 10px; }
+    .login-actions { display:flex; gap: 10px; align-items:center; margin-top: 14px; }
+    .btn { padding: 10px 12px; border-radius: 10px; border: 1px solid #111; background:#111; color:#fff; cursor:pointer; }
+    .btn.secondary { background:#fff; color:#111; }
+    .hint { font-size: 12px; opacity: 0.8; margin-top: 8px; }
+  </style>
+</head>
+<body>
+  <div class="login-wrap">
+    <div class="login-title">FINAL BL - Login</div>
+    <div class="login-row">
+      <label for="email">Email</label>
+      <input id="email" type="email" autocomplete="username" placeholder="admin@gwl.local">
+    </div>
+    <div class="login-row">
+      <label for="password">Password</label>
+      <input id="password" type="password" autocomplete="current-password" placeholder="••••••••">
+    </div>
+
+    <div class="login-actions">
+      <button class="btn" id="btnLogin">Login</button>
+      <button class="btn secondary" id="btnClear">Clear</button>
+      <span id="msg" class="hint"></span>
+    </div>
+
+    <div class="hint">
+      Default (first run): <strong>admin@gwl.local</strong> / <strong>admin12345</strong>
+    </div>
+  </div>
+
+  <script src="js/api.js"></script>
+  <script src="js/auth.js"></script>
+  <script>
+    (function(){
+      var $ = function(id){ return document.getElementById(id); };
+      function qp(name){
+        try { return new URLSearchParams(location.search).get(name); } catch(e){ return null; }
+      }
+      async function doLogin(){
+        $('msg').textContent = 'Logging in...';
+        try{
+          await window.BLAuth.login(String($('email').value||'').trim(), String($('password').value||''));
+          var next = qp('next') || 'index.html';
+          location.href = next;
+        }catch(e){
+          $('msg').textContent = (e && e.message) ? e.message : 'Login failed';
+        }
+      }
+      $('btnLogin').addEventListener('click', function(){ doLogin(); });
+      $('btnClear').addEventListener('click', function(){ $('email').value=''; $('password').value=''; $('msg').textContent=''; });
+      document.addEventListener('keydown', function(ev){
+        if(ev.key==='Enter') doLogin();
+      });
+    })();
+  </script>
+</body>
+</html>

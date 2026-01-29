@@ -1,0 +1,27 @@
+@media print {
+.col-hidden { display: none !important; }
+
+.form-section,
+      .no-print {
+        display: none !important;
+      }
+
+@page {
+        size: A4 portrait;
+        margin: 5mm;
+      }
+
+.wrapper {
+        margin: 0;
+        padding: 0;
+      }
+
+.preview-section {
+    padding: 0;
+  }
+
+.bl-page {
+        box-shadow: none;
+        margin: 0 auto 0;
+      }
+}

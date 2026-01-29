@@ -1,0 +1,26 @@
+.containers-form-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 5px;
+      font-size: 13px;
+    }
+
+.containers-form-table th,
+    .containers-form-table td {
+      border: 1px solid #ccc;
+      padding: 4px;
+      text-align: left;
+    }
+
+.containers-form-table th {
+      background: #f5f5f5;
+    }
+
+.col-packages,
+#pv-total-packages-side{
+  text-transform: uppercase;
+}
+
+
+/* Column visibility toggles */
+.col-hidden{display:none !important;}

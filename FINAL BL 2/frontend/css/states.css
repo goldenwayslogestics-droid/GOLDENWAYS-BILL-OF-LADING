@@ -1,0 +1,16 @@
+/* Validation styles (shown only when user clicks Print B/L) */
+    .gw-invalid{
+      border-color:#c0392b !important;
+      outline: none;
+      box-shadow: 0 0 0 2px rgba(192,57,43,0.15);
+    }
+    .gw-field-error{
+      margin-top: 4px;
+      font-size: 12px;
+      color:#c0392b;
+      line-height: 1.2;
+    }
+
+
+/* Watermark button active state */
+.watermark-buttons button.active{outline:2px solid #000;}

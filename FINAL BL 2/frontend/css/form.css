@@ -1,0 +1,50 @@
+.form-section {
+      background: #ffffff;
+      padding: 15px;
+      margin-bottom: 15px;
+      border-radius: 6px;
+      box-shadow: 0 0 5px rgba(0,0,0,0.15);
+      font-size: 13px;
+    }
+
+.form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 10px 15px;
+      margin-bottom: 10px;
+    }
+
+.form-group {
+      display: flex;
+      flex-direction: column;
+    }
+
+.form-group label {
+      font-weight: bold;
+      margin-bottom: 3px;
+    }
+
+.form-group input,
+    .form-group textarea {
+      padding: 5px;
+      font-size: 13px;
+      border: 1px solid #ccc;
+      border-radius: 3px;
+    }
+
+.form-group textarea {
+      resize: vertical;
+      min-height: 40px;
+    }
+
+.section-title {
+      font-size: 14px;
+      font-weight: bold;
+      margin: 10px 0 5px;
+      border-bottom: 1px solid #ddd;
+      padding-bottom: 3px;
+    }
+
+.font-setting-group select {
+      min-width: 70px;
+    }

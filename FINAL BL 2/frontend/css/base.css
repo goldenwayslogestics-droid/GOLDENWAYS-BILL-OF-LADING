@@ -1,0 +1,153 @@
+* {
+      box-sizing: border-box;
+    }
+
+body {
+      margin: 0;
+      padding: 0;
+      font-family: Arial, sans-serif;
+      background: #f0f0f0;
+    }
+
+h2 {
+      margin: 0 0 10px;
+      font-weight: bold;
+    }
+
+.btn {
+      display: inline-block;
+      padding: 6px 10px;
+      font-size: 13px;
+      border-radius: 3px;
+      border: 1px solid #555;
+      background: #ffffff;
+      cursor: pointer;
+    }
+
+.btn:hover {
+      background: #eaeaea;
+    }
+
+.btn-danger {
+      border-color: #c0392b;
+    }
+
+.btn-danger:hover {
+      background: #fbe3e1;
+    }
+
+.btn-primary {
+      border-color: #2980b9;
+      background: #2980b9;
+      color: #ffffff;
+    }
+
+.btn-primary:hover {
+      background: #21618c;
+    }
+
+.btn-row {
+      margin-top: 8px;
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+/* شاشة المعاينة / صفحة الطباعة */
+/* Containers column visibility */
+.containers-visibility {
+      margin-top: 6px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 12px;
+      font-size: 12px;
+      align-items: center;
+    }
+
+.containers-visibility label {
+      font-weight: normal;
+      display: inline-flex;
+      gap: 4px;
+      align-items: center;
+    }
+
+.font-settings-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 8px 12px;
+      margin-top: 6px;
+      font-size: 12px;
+    }
+
+.font-setting-group {
+      border: 1px solid #ddd;
+      border-radius: 4px;
+      padding: 6px 8px;
+      background: #fafafa;
+    }
+
+.font-setting-title {
+      font-weight: bold;
+      font-size: 12px;
+      margin-bottom: 4px;
+    }
+
+.font-setting-group label {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      font-weight: normal;
+      margin-bottom: 3px;
+    }
+
+/* الجدول العلوي: عمود يسار + عمود يمين */
+/* رسم الخط العمودي بين العمودين */
+/* الخطوط الأفقية بين الصفوف */
+/* العمود اليمين: BILL OF LADING + اللوغو باستخدام Flex */
+/* صف Marks and Nos */
+/* جدول الحاويات داخل وسط الصفحة */
+.summary-title {
+      text-align: center;
+      font-weight: bold;
+      margin-bottom: 3mm;
+    }
+
+.summary-row {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 1.5mm;
+    }
+
+.summary-row.single {
+      justify-content: flex-start;
+    }
+
+.summary-spacer {
+      flex: 1 1 auto;
+    }
+
+/*
+     * Add a little extra padding below the final row of the containers
+     * table so that the last row is not flush against the bottom border.
+     */
+.text-center { text-align: center; }
+
+.text-right { text-align: right; }
+
+/* ملاحظات + بارغراف الشروط */
+/* البلوك السفلي: الوكيل + الفريت + التوقيع */
+/* Meta table: center values column */
+/* Carrier's Receipt label: exactly two lines, slightly smaller font */
+/* Carrier's Receipt label auto-fit to max two lines */
+/* رأس الصفحة الثانية */
+/* طباعة */
+/* Uppercase packages text */
+/* Watermark overlay (applies to all pages) */
+/* Watermark overlay (applies to all pages)
+   The watermark spans the entire page and is rotated.  The parent
+   page element clips any overflow (overflow hidden) so the rotated
+   watermark does not alter page dimensions in print preview. */
+/* Remove padding on the preview container when printing to avoid
+     accumulating extra height that forces a second page unnecessarily. */
+}

@@ -1,0 +1,736 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>GOLDEN WAYS LOGISTICS - BL ISSUE</title>
+<link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/layout.css">
+    <link rel="stylesheet" href="css/form.css">
+    <link rel="stylesheet" href="css/form_dashboard.css">
+    <link rel="stylesheet" href="css/table.css">
+    <link rel="stylesheet" href="css/states.css">
+    <link rel="stylesheet" href="css/print.css">
+
+</head>
+<body>
+  <div class="wrapper">
+
+    <!-- فورم الإدخال (لا يطبع) -->
+    <div class="form-section form-dashboard no-print">
+      <div class="container">
+        <div class="header">
+          <div>
+            <h2 class="title">Bill of Lading - Input Form</h2>
+            <div class="sub">Create / edit B/L, then print from the preview below.</div>
+          </div>
+          <div class="toolbar">
+            <a class="btn btn-open" href="dashboard.html">Dashboard</a>
+            <a class="btn btn-new" href="index.html">+ New B/L</a>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-pad">
+
+
+      <div class="section-title">Main Parties</div>
+      <div class="form-grid">
+        <div class="form-group">
+          <label for="shipper">Shipper</label>
+          <textarea id="shipper" placeholder="Name, address, contact"></textarea>
+        </div>
+        <div class="form-group">
+          <label for="consignee">Consigned to the order of / Consignee</label>
+          <textarea id="consignee" placeholder="Name, address, contact"></textarea>
+        </div>
+        <div class="form-group">
+          <label for="notify">Notify Address</label>
+          <textarea id="notify" placeholder="Notify party / Same as consignee"></textarea>
+        </div>
+      </div>
+
+      <div class="section-title">Shipment Details</div>
+      <div class="form-grid">
+        <div class="form-group">
+          <label for="preCarriage">Pre-Carriage By</label>
+          <input type="text" id="preCarriage">
+        </div>
+        <div class="form-group">
+          <label for="placeReceipt">Place of Receipt</label>
+          <input type="text" id="placeReceipt">
+        </div>
+        <div class="form-group">
+          <label for="vessel">Ocean Vessel / Voy No.</label>
+          <input type="text" id="vessel">
+        </div>
+        <div class="form-group">
+          <label for="portLoading">Port of Loading</label>
+          <input type="text" id="portLoading">
+        </div>
+        <div class="form-group">
+          <label for="portDischarge">Port of Discharge</label>
+          <input type="text" id="portDischarge">
+        </div>
+        <div class="form-group">
+          <label for="placeDelivery">Place of Delivery</label>
+          <input type="text" id="placeDelivery">
+        </div>
+      </div>
+
+      <div class="section-title">B/L & Freight</div>
+      <div class="form-grid">
+        <div class="form-group">
+          <label for="blNo">B/L No.</label>
+          <input type="text" id="blNo" placeholder="Auto" readonly>
+        </div>
+
+        <div class="form-group">
+          <label for="carriersReceipt">Carrier's Receipt (see clause 1 and 14). Total number of container or package received by carrier.</label>
+          <input type="text" id="carriersReceipt">
+        </div>
+        <div class="form-group">
+          <label for="freightPayableAt">Freight Payable At</label>
+          <input type="text" id="freightPayableAt">
+        </div>
+        <div class="form-group">
+          <label for="numOriginal">Number of Original B/Ls</label>
+          <input type="text" id="numOriginal">
+        </div>
+<div class="form-group">
+          <label for="shipOnBoardDate">Ship on Board Date</label>
+          <input type="date" id="shipOnBoardDate">
+        </div>
+        <div class="form-group">
+          <label for="placeIssueDate">Place of Issue Date</label>
+          <input type="date" id="placeIssueDate">
+        </div>
+        <div class="form-group">
+          <label for="totalFreight">Total Freight Amount</label>
+          <input type="text" id="totalFreight">
+        </div>
+        <div class="form-group">
+          <label for="freightTerm">Freight Term (Prepaid / Collect)</label>
+          <input type="text" id="freightTerm">
+        </div>
+        <div class="form-group">
+          <label for="movement">Movement (e.g. CY / CY)</label>
+          <input type="text" id="movement">
+        </div>
+      </div>
+
+      <div class="section-title">Goods Description</div>
+      <div class="form-grid">
+        <div class="form-group" style="grid-column: 1 / -1;">
+          <label for="goodsDescription">Main Cargo Description</label>
+          <textarea id="goodsDescription" rows="5"></textarea>
+        </div>
+      </div>
+
+      <div class="section-title">Containers (Form)</div>
+<div class="btn-row" style="margin-top:4px;">
+  <button type="button" class="btn" id="btnDownloadContainerTemplate">Download Containers Excel Template</button>
+  <button type="button" class="btn" id="btnImportContainersExcel">Import Containers from Excel</button>
+
+  <!-- NEW -->
+<input type="file" id="containersExcelInput" accept=".xlsx,.xls,.csv" style="display:none;">
+</div>
+      <div class="containers-visibility" id="containersVisibilityControls">
+        <span style="font-weight:bold;">Show/Hide Columns:</span>
+        <label><input type="checkbox" class="col-toggle" data-col="container" checked> Container No</label>
+        <label><input type="checkbox" class="col-toggle" data-col="type" checked> Type</label>
+        <label><input type="checkbox" class="col-toggle" data-col="seal" checked> Seal No</label>
+        <label><input type="checkbox" class="col-toggle" data-col="packages" checked> Packages</label>
+        <label><input type="checkbox" class="col-toggle" data-col="gw" checked> GR. Weight</label>
+        <label><input type="checkbox" class="col-toggle" data-col="nw" checked> NT. Weight</label>
+        <label><input type="checkbox" class="col-toggle" data-col="cbm" checked> CBM</label>
+      </div>
+      <table class="containers-form-table">
+        <thead>
+          <tr>
+            <th>Container</th>
+            <th>Type</th>
+            <th>Seal</th>
+            <th>Number of Packages</th>
+            <th>Gross Weight</th>
+            <th>Net Weight</th>
+            <th>CBM</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody id="containers-form-rows">
+        </tbody>
+      </table>
+      <div class="btn-row">
+        <button type="button" class="btn" id="btn-add-container">+ Add Container</button>
+      </div>
+
+      <div class="section-title">Remarks</div>
+      <div class="form-grid">
+        <div class="form-group">
+          <label for="remarks">Remarks / Additional Info</label>
+          <textarea id="remarks"></textarea>
+        </div>
+      </div>
+
+
+      <div class="section-title">Agent & Signature</div>
+      <div class="form-grid">
+        <div class="form-group" style="grid-column: 1 / -1;">
+          <label for="agentContact">Agent to contact for release of goods</label>
+          <textarea id="agentContact" rows="4" placeholder="Enter agent contact details"></textarea>
+        </div>
+        <div class="form-group" style="grid-column: 1 / -1;">
+          <label for="onBehalf">GOLDEN WAYS LOGISTICS</label>
+          <textarea id="onBehalf" rows="2" placeholder="Enter company / person"></textarea>
+        </div>
+      </div>
+
+      
+      <div class="section-title">Logo</div>
+      <div class="form-grid">
+        <div class="form-group" style="max-width:260px;">
+          <label for="logoVariant">Logo Version</label>
+          <select id="logoVariant">
+            <option value="winwin" selected>WINWIN LINES PTE LTD</option>
+            <option value="gwl">Golden Ways Logistics (GWL)</option>
+            <option value="zos">ZOS SHIPPING LINES</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="section-title">Font Settings</div>
+      <div class="font-settings-grid">
+        <div class="font-setting-group">
+          <div class="font-setting-title">Main Parties &amp; Route</div>
+          <label>
+            Size
+            <select id="fs-parties-size">
+              <option value="">Default</option>
+              <option value="8">8</option>
+              <option value="9">9</option>
+              <option value="10">10</option>
+              <option value="11">11</option>
+              <option value="12">12</option>
+              <option value="13">13</option>
+              <option value="14">14</option>
+            </select>
+          </label>
+          <label>
+            <span>Bold (Content)</span>
+            <input type="checkbox" id="fs-parties-bold">
+          </label>
+          <label>
+            <span>Title Bold</span>
+            <input type="checkbox" id="fs-parties-title-bold" checked>
+          </label>
+        </div>
+
+        <div class="font-setting-group">
+          <div class="font-setting-title">B/L Header (Right Top)</div>
+          <label>
+            Size
+            <select id="fs-header-size">
+              <option value="">Default</option>
+              <option value="8">8</option>
+              <option value="9">9</option>
+              <option value="10">10</option>
+              <option value="11">11</option>
+              <option value="12">12</option>
+              <option value="13">13</option>
+              <option value="14">14</option>
+            </select>
+          </label>
+          <label>
+            <span>Bold (Content)</span>
+            <input type="checkbox" id="fs-header-bold">
+          </label>
+          <label>
+            <span>Title Bold</span>
+            <input type="checkbox" id="fs-header-title-bold" checked>
+          </label>
+        </div>
+
+        <div class="font-setting-group">
+          <div class="font-setting-title">Goods Description Block</div>
+          <label>
+            Size
+            <select id="fs-goods-size">
+              <option value="">Default</option>
+              <option value="8">8</option>
+              <option value="9">9</option>
+              <option value="10">10</option>
+              <option value="11">11</option>
+              <option value="12">12</option>
+              <option value="13">13</option>
+              <option value="14">14</option>
+            </select>
+          </label>
+          <label>
+            <span>Bold (Content)</span>
+            <input type="checkbox" id="fs-goods-bold">
+          </label>
+          <label>
+            <span>Title Bold</span>
+            <input type="checkbox" id="fs-goods-title-bold" checked>
+          </label>
+        </div>
+
+        <div class="font-setting-group">
+          <div class="font-setting-title">Containers Tables</div>
+          <label>
+            Size
+            <select id="fs-cont-size">
+              <option value="">Default</option>
+              <option value="8">8</option>
+              <option value="9">9</option>
+              <option value="10">10</option>
+              <option value="11">11</option>
+              <option value="12">12</option>
+              <option value="13">13</option>
+              <option value="14">14</option>
+            </select>
+          </label>
+          <label>
+            <span>Bold (Content)</span>
+            <input type="checkbox" id="fs-cont-bold" checked>
+          </label>
+          <label>
+            <span>Title Bold</span>
+            <input type="checkbox" id="fs-cont-title-bold" checked>
+          </label>
+        </div>
+
+        <div class="font-setting-group">
+          <div class="font-setting-title">Totals / Summary Column</div>
+          <label>
+            Size
+            <select id="fs-summary-size">
+              <option value="">Default</option>
+              <option value="8">8</option>
+              <option value="9">9</option>
+              <option value="10">10</option>
+              <option value="11">11</option>
+              <option value="12">12</option>
+              <option value="13">13</option>
+              <option value="14">14</option>
+            </select>
+          </label>
+          <label>
+            <span>Bold (Content)</span>
+            <input type="checkbox" id="fs-summary-bold">
+          </label>
+          <label>
+            <span>Title Bold</span>
+            <input type="checkbox" id="fs-summary-title-bold">
+          </label>
+        </div>
+
+        <div class="font-setting-group">
+          <div class="font-setting-title">Remarks &amp; Clause Text</div>
+          <label>
+            Size
+            <select id="fs-remarks-size">
+              <option value="">Default</option>
+              <option value="8">8</option>
+              <option value="9">9</option>
+              <option value="10">10</option>
+              <option value="11">11</option>
+              <option value="12">12</option>
+              <option value="13">13</option>
+              <option value="14">14</option>
+            </select>
+          </label>
+          <label>
+            <span>Bold (Content)</span>
+            <input type="checkbox" id="fs-remarks-bold">
+          </label>
+          <label>
+            <span>Title Bold</span>
+            <input type="checkbox" id="fs-remarks-title-bold">
+          </label>
+        </div>
+
+        <div class="font-setting-group">
+          <div class="font-setting-title">Agent Box</div>
+          <label>
+            Size
+            <select id="fs-agent-size">
+              <option value="">Default</option>
+              <option value="8">8</option>
+              <option value="9">9</option>
+              <option value="10">10</option>
+              <option value="11">11</option>
+              <option value="12">12</option>
+              <option value="13">13</option>
+              <option value="14">14</option>
+            </select>
+          </label>
+          <label>
+            <span>Bold (Content)</span>
+            <input type="checkbox" id="fs-agent-bold">
+          </label>
+          <label>
+            <span>Title Bold</span>
+            <input type="checkbox" id="fs-agent-title-bold">
+          </label>
+        </div>
+
+        <div class="font-setting-group">
+          <div class="font-setting-title">Freight / Meta Table</div>
+          <label>
+            Size
+            <select id="fs-meta-size">
+              <option value="">Default</option>
+              <option value="8">8</option>
+              <option value="9">9</option>
+              <option value="10">10</option>
+              <option value="11">11</option>
+              <option value="12">12</option>
+              <option value="13">13</option>
+              <option value="14">14</option>
+            </select>
+          </label>
+          <label>
+            <span>Bold (Content)</span>
+            <input type="checkbox" id="fs-meta-bold">
+          </label>
+          <label>
+            <span>Title Bold</span>
+            <input type="checkbox" id="fs-meta-title-bold">
+          </label>
+        </div>
+
+        <div class="font-setting-group">
+          <div class="font-setting-title">GOLDEN WAYS LOGISTICS Box</div>
+          <label>
+            Size
+            <select id="fs-signature-size">
+              <option value="">Default</option>
+              <option value="8">8</option>
+              <option value="9">9</option>
+              <option value="10">10</option>
+              <option value="11">11</option>
+              <option value="12">12</option>
+              <option value="13">13</option>
+              <option value="14">14</option>
+            </select>
+          </label>
+          <label>
+            <span>Bold (Content)</span>
+            <input type="checkbox" id="fs-signature-bold">
+          </label>
+          <label>
+            <span>Title Bold</span>
+            <input type="checkbox" id="fs-signature-title-bold">
+          </label>
+        </div>
+      </div>
+
+      <!-- Import/Export Data -->
+      <div class="section-title">Import/Export Data</div>
+      <div class="btn-row">
+        <button type="button" class="btn" id="btn-export-manifest">Export Manifest</button>
+        <button type="button" class="btn" id="btn-export-excel">Export Excel</button>
+        <button type="button" class="btn" id="btn-import-excel">Import Excel</button>
+        <input type="file" id="masterExcelInput" accept=".xlsx,.xls,.csv" style="display:none;">
+      </div>
+
+      <div class="btn-row">
+        <button type="button" class="btn btn-primary" onclick="printBL()">Print B/L</button>
+</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- صفحة المعاينة / الطباعة (A4 طولي) -->
+    <div class="preview-section">
+      <!-- الصفحة الأولى -->
+      <div class="bl-page" id="bl-page-1">
+        <div class="bl-watermark"></div>
+
+        <div class="bl-top">
+          <!-- الجزء العلوي: عمود يسار + عمود يمين -->
+          <table class="bl-top-table">
+            <tr>
+              <!-- العمود اليسار -->
+              <td class="bl-left-main">
+                <table class="bl-left-table" data-font-section="parties">
+                  <tr>
+                    <td>
+                      <div class="bl-label">shipper</div>
+                      <div class="bl-value" id="pv-shipper"></div>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <div class="bl-label">Consigned to the order of</div>
+                      <div class="bl-value" id="pv-consignee"></div>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <div class="bl-label bl-label-long">
+                        Notify Address (It is agreed that no responsibility shall attach to the carrier or its Agents for failure to notify)
+                      </div>
+                      <div class="bl-value" id="pv-notify"></div>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td class="bl-route-wrapper">
+                      <table class="bl-route-table">
+                        <tr>
+                          <td>
+                            <div class="bl-label">Pre-Carriage by</div>
+                            <div class="bl-value bl-value-small" id="pv-preCarriage"></div>
+                          </td>
+                          <td>
+                            <div class="bl-label">Place of Receipt</div>
+                            <div class="bl-value bl-value-small" id="pv-placeReceipt"></div>
+                          </td>
+                        </tr>
+                        <tr>
+                          <td>
+                            <div class="bl-label">Ocean Vessel Voy No.</div>
+                            <div class="bl-value bl-value-small" id="pv-vessel"></div>
+                          </td>
+                          <td>
+                            <div class="bl-label">Port of Loading</div>
+                            <div class="bl-value bl-value-small" id="pv-portLoading"></div>
+                          </td>
+                        </tr>
+                        <tr>
+                          <td>
+                            <div class="bl-label">Port of Discharge</div>
+                            <div class="bl-value bl-value-small" id="pv-portDischarge"></div>
+                          </td>
+                          <td>
+                            <div class="bl-label">Place of Delivery</div>
+                            <div class="bl-value bl-value-small" id="pv-placeDelivery"></div>
+                          </td>
+                        </tr>
+                      </table>
+                    </td>
+                  </tr>
+                </table>
+              </td>
+
+              <!-- العمود اليمين -->
+              <td class="bl-right-main">
+                <div class="bl-right-container">
+  <div class="bl-right-header" data-font-section="header">
+    <div class="bl-right-header-left">
+      <div class="bl-bill-text">
+        <div class="title">BILL OF LADING</div>
+        <div>FOR COMBINED TRANSPORT</div>
+        <div>SHIPMENT OR PORT TO PORT</div>
+        <div>SHIPMENT NON NEGOTIABLE</div>
+        <div>UNLESS CONSIGNED "TO ORDER"</div>
+      </div>
+    </div>
+    <div class="bl-right-header-right">
+      <div class="bl-bill-no-label">Bill of Lading No.</div>
+      <div class="bl-bill-no-value" id="pv-blNo"></div>
+      <!-- تاريخ الإصدار مخفي فقط لاستخدامه في أسفل الصفحة -->
+      <div id="pv-issueDate" style="display:none;"></div>
+    </div>
+  </div>
+
+  <!-- LOGO AREA -->
+  <div class="bl-logo-cell">
+    <div class="bl-logo-box logo-winwin">
+      <img id="mainLogo" src="logos/winwin.png" alt="WINWIN LINES PTE LTD" class="logo-winwin-img">
+    </div>
+  </div>
+</div>
+              </td>
+            </tr>
+          </table>
+        </div>
+
+        <div class="bl-middle">
+          <!-- صف Marks and Nos / PARTICULARS FURNISHED BY SHIPPER -->
+          <div class="bl-marks-row">
+            <div class="bl-marks-left">Marks and Nos.</div>
+            <div class="bl-marks-right">PARTICULARS FURNISHED BY SHIPPER</div>
+          </div>
+
+          <!-- جدول الحاويات الصفحة الأولى داخل Wrapper ممتد -->
+          <div class="bl-table-wrapper">
+            <div class="bl-goods-layout">
+              <div class="bl-goods-main">
+                <div class="bl-description-block">
+                  <div id="pv-goodsDescription" class="bl-description-text" data-font-section="goods">
+                    <div class="bl-desc-fixed">SHIPPER LOAD AND COUNT S.T.C.</div>
+                    <div class="bl-desc-dynamic" id="pv-goodsDescription-dynamic"></div>
+                  </div>
+                </div>
+                <table class="bl-table" data-font-section="containers">
+                  <thead>
+                    <tr>
+                      <th style="width: 18%;" class="col-container" class="col-container">CONTAINER NO</th>
+                      <th style="width: 10%;" class="col-type" class="col-type">TYPE</th>
+                      <th style="width: 12%;" class="col-seal" class="col-seal">SEAL NO</th>
+                      <th style="width: 16%;" class="col-packages" class="col-packages">PACKAGES</th>
+                      <th style="width: 14%;" class="col-gw" class="col-gw">GR. WEIGHT</th>
+                      <th style="width: 14%;" class="col-nw" class="col-nw">NT. WEIGHT</th>
+                      <th style="width: 10%;" class="col-cbm" class="col-cbm">CBM</th>
+                    </tr>
+                  </thead>
+                  <tbody id="pv-containers-body-1">
+                  </tbody>
+                </table>
+              </div>
+              <div class="bl-goods-summary" data-font-section="summary">
+                                <div class="summary-row" id="sum-gw">
+                  <span>Total Gross Weight:</span>
+                  <span id="pv-total-gw-side"></span>
+                </div>
+                <div class="summary-row" id="sum-packages">
+                  <span>Total Packages:</span>
+                  <span id="pv-total-packages-side"></span>
+                </div>
+                <div class="summary-row" id="sum-nw">
+                  <span>Total Net Weight:</span>
+                  <span id="pv-netWeight-side"></span>
+                </div>
+                <div class="summary-row" id="sum-cbm">
+                  <span>Total CBM:</span>
+                  <span id="pv-total-cbm-side"></span>
+                </div>
+                
+<div class="watermark-buttons no-print" id="watermarkButtons">
+  <button type="button" data-wm="SEAWAYBILL">SEAWAYBILL</button>
+  <button type="button" data-wm="ORIGINAL">ORIGINAL</button>
+  <button type="button" data-wm="NON-NEGOTIABLE">NON-NEGOTIABLE</button>
+  <button type="button" data-wm="SURRENDERED">SURRENDERED</button>
+  <button type="button" data-wm="DRAFT">DRAFT</button>
+</div>
+<div class="summary-row single">
+                  <span id="pv-freightTerm-side"></span>
+                </div>
+                <div class="summary-row single">
+                  <span id="pv-movement-side"></span>
+                </div>
+                <div class="summary-spacer"></div>
+              </div>
+            </div>
+          </div>
+
+
+          <!-- ملاحظات + بارغراف الشروط -->
+          <div class="bl-remarks-block" data-font-section="remarks">
+            <div class="bl-remarks-title">ABOVE PARTICULARS AS DECLARED BY SHIPPER - CARRIER NOT RESPONSIBLE - SUBJECT TO OTHER TERMS &amp; CONDITIONS AS ON REVERSE</div>
+            <div class="bl-remarks-box" id="pv-remarks"></div>
+
+            <div class="bl-small">
+              Received in good order and condition, unless otherwise noted herein, at the place of receipt for transport and delivery as mentioned above. The particulars as stated above by shipper and the weight, measure, quantity, condition, contents and value of Goods are unknown to the Carrier. Quality, quantity, and nature of the cargo stuffed inside the container by the shipper is unknown to the carrier. One of these Combined Transport Bills of Lading must be surrendered duly endorsed in exchange for the goods. IN WITNESS whereof the original Combined Transport Bills of Lading of this tenor and date have been signed in the number stated below one of which being accomplished and the other(s) to be void. The contract evidenced by or contained in this bill of lading is governed by the law of Singapore and any claim dispute arising hereunder or in connection herewith shall be determined by the courts in Singapore and not in other courts. Cargo insurance not provided by the Carriers. In case subject shipment in not loaded and vessel named aforesaid for any reason / not cleared /claimed by the consignee and cargo is abandoned at destination or cargo is mis-declared by the shipper subject to any seizure of the shipment at port of loading or port of discharge all charges (penalties / fines / legal fee pertaining to shipment) will be at shipper's account and carrier /hold shipper fully responsible the same. All charges with regard to losses and / or damages to containers/while empty containers) inter-alia returned to lines custody at destination will be on consignee account. Destination THC, Container Detention charges and all other applicable ancillaries are payable at destination by consignee.The shipment will be held back by carrier/agent's agent if shipper or consignee owe any money without any responsibility of claims on their part. In case shipment has been rejected by the authorities at the discharging port, re-shipment expenses, demurrage, detention etc. and all freight charges will be on shipper's account. Carrier is not responsible for the condition of cargo.
+            </div>
+          </div>
+        </div>
+
+        <!-- البلوك السفلي: الوكيل + الفريت + التوقيع -->
+        <div class="bl-bottom">
+          <div class="bl-bottom-grid">
+            <div class="bl-bottom-box" data-font-section="agent">
+              <div class="bl-label">Agent to contact for release of goods</div>
+              <div class="bl-small" id="pv-agentContact" style="white-space: pre-wrap;"></div>
+            </div>
+
+            <div>
+              <table class="bl-meta-table" data-font-section="meta">
+                <colgroup>
+                  <col style="width:65%">
+                  <col style="width:35%">
+                </colgroup>
+                <tr>
+                  <td><div class="meta-carriers-label" id="pv-carriersLabel">Carrier's Receipt (see clause 1 and 14). Total number of container or package received by carrier.</div></td>
+                  <td id="pv-carriersReceipt"></td>
+                </tr>
+                <tr>
+                  <td style="width: 50%;">Freight payable at</td>
+                  <td id="pv-freightPayableAt"></td>
+                </tr>
+                <tr>
+                  <td>Number of Original B/L</td>
+                  <td id="pv-numOriginal"></td>
+                </tr>
+<tr>
+                  <td>Ship on Board Date</td>
+                  <td id="pv-shipOnBoardDate"></td>
+                </tr>
+                <tr>
+                  <td>Place of Issue Date</td>
+                  <td id="pv-placeIssueDate"></td>
+                </tr>
+                <tr>
+                  <td>Total Freight Amount</td>
+                  <td id="pv-totalFreight"></td>
+                </tr>
+              </table>
+
+              <div class="bl-signature-box" data-font-section="signature">
+                <div class="bl-label">GOLDEN WAYS LOGISTICS</div>
+                <div class="bl-small" id="pv-onBehalf" style="white-space: pre-wrap;"></div>
+                <div style="min-height: 12mm;"></div>
+                <div class="bl-small">Authorized Signature &amp; Stamp</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- الصفحة الثانية (تكملة الحاويات فقط) -->
+      <div class="bl-page" id="bl-page-2" style="display:none;">
+        <div class="bl-watermark"></div>
+        <div class="bl-top">
+          <div class="bl-page2-header">
+            <div>Bill of Lading No. <span id="pv2-blNo"></span></div>
+            <div class="bl-page2-title">CONTAINERS (CONTINUED)</div>
+          </div>
+        </div>
+
+        <div class="bl-middle">
+          <div class="bl-table-wrapper">
+            <table class="bl-table" data-font-section="containers">
+              <thead>
+                <tr>
+                  <th style="width: 18%;" class="col-container">CONTAINER NO</th>
+                  <th style="width: 10%;" class="col-type">TYPE</th>
+                  <th style="width: 12%;" class="col-seal">SEAL NO</th>
+                  <th style="width: 16%;" class="col-packages">PACKAGES</th>
+                  <th style="width: 14%;" class="col-gw">GR. WEIGHT</th>
+                  <th style="width: 14%;" class="col-nw">NT. WEIGHT</th>
+                  <th style="width: 10%;" class="col-cbm">CBM</th>
+                </tr>
+              </thead>
+              <tbody id="pv-containers-body-2">
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/xlsx-js-style/dist/xlsx.bundle.js"></script>
+
+  
+  
+  <script src="js/utils.js"></script>
+  <script src="js/containers.js"></script>
+  <script src="js/preview.js"></script>
+  <script src="js/validations.js"></script>
+  <script src="js/excel.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/serializer.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,99 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum AuditAction {
+  CREATE
+  UPDATE
+  DELETE
+  PRINT
+  LOGIN
+}
+
+model User {
+  id           String   @id @default(uuid())
+  name         String
+  email        String   @unique
+  passwordHash String
+  isActive     Boolean  @default(true)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  blCreated  BL[]     @relation("BLCreated")
+  blUpdated  BL[]     @relation("BLUpdated")
+  audits     AuditLog[]
+}
+
+model BLSequence {
+  year       Int   @id
+  lastNumber Int   @default(0)
+  updatedAt  DateTime @updatedAt
+}
+
+model BL {
+  id        String  @id @default(uuid())
+  blNumber  String  @unique
+  year      Int
+  seq       Int
+
+  // We store the current front-end payloads as JSON to avoid losing fields when the form evolves.
+  form      Json
+  settings  Json
+  containers Container[]
+
+  status    String  @default("saved") // saved | printed | locked (future)
+  isDeleted Boolean @default(false)
+  deletedAt DateTime?
+
+  createdById String?
+  updatedById String?
+
+  createdBy User? @relation("BLCreated", fields: [createdById], references: [id])
+  updatedBy User? @relation("BLUpdated", fields: [updatedById], references: [id])
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([year, seq])
+  @@index([isDeleted])
+}
+
+model Container {
+  id          String @id @default(uuid())
+  blId        String
+  bl          BL     @relation(fields: [blId], references: [id], onDelete: Cascade)
+
+  containerNo String @default("")
+  type        String @default("")
+  sealNo      String @default("")
+  packages    String @default("")
+  grossWeight String @default("")
+  netWeight   String @default("")
+  cbm         String @default("")
+
+  createdAt DateTime @default(now())
+
+  @@index([blId])
+}
+
+model AuditLog {
+  id           String      @id @default(uuid())
+  actorUserId  String?
+  actorUser    User?       @relation(fields: [actorUserId], references: [id])
+  action       AuditAction
+
+  entityType   String
+  entityId     String
+  meta         Json?
+
+  createdAt DateTime @default(now())
+
+  @@index([entityType, entityId])
+  @@index([createdAt])
+}
